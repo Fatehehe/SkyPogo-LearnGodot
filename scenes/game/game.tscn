@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://fgf2vj5kwy7b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ifgtf"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_sul5r"]
+sky_material = SubResource("ProceduralSkyMaterial_ifgtf")
+
+[sub_resource type="Environment" id="Environment_7h61r"]
+background_mode = 2
+sky = SubResource("Sky_sul5r")
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ifgtf"]
+
+[node name="Game" type="Node" unique_id=2063277530]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1593798783]
+environment = SubResource("Environment_7h61r")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1934541892]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1245606972]
+transform = Transform3D(0.84588724, -0.24782926, 0.4722875, 0, 0.88549185, 0.464655, -0.53336185, -0.39304575, 0.7490262, 1.8891499, 1.85862, 2.9961047)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1613351214]
+mesh = SubResource("BoxMesh_ifgtf")
