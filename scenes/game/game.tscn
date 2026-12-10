@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://fgf2vj5kwy7b"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ifgtf"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[ext_resource type="Texture2D" uid="uid://j53rqjbktv7c" path="res://assets/free_-_skybox_cliffside_0.hdr" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://epym3apdyuvp" path="res://scenes/platform/platform.tscn" id="2_7h61r"]
+[ext_resource type="PackedScene" uid="uid://cqqmx2wkxdqmn" path="res://scenes/player/player.tscn" id="3_0sr1o"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ppc6k"]
+panorama = ExtResource("1_sul5r")
+energy_multiplier = 0.8
 
 [sub_resource type="Sky" id="Sky_sul5r"]
-sky_material = SubResource("ProceduralSkyMaterial_ifgtf")
+sky_material = SubResource("PanoramaSkyMaterial_ppc6k")
 
 [sub_resource type="Environment" id="Environment_7h61r"]
 background_mode = 2
 sky = SubResource("Sky_sul5r")
 glow_enabled = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_ifgtf"]
 
 [node name="Game" type="Node" unique_id=2063277530]
 
@@ -24,7 +26,10 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1245606972]
-transform = Transform3D(0.84588724, -0.24782926, 0.4722875, 0, 0.88549185, 0.464655, -0.53336185, -0.39304575, 0.7490262, 1.8891499, 1.85862, 2.9961047)
+transform = Transform3D(0.010398276, -0.3492548, 0.9369701, 0, 0.9370208, 0.34927365, -0.99994594, -0.003631844, 0.009743401, 9.739932, 8.570628, -0.37491995)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1613351214]
-mesh = SubResource("BoxMesh_ifgtf")
+[node name="Platform" parent="." unique_id=1144476252 instance=ExtResource("2_7h61r")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Player" parent="." unique_id=1479475998 instance=ExtResource("3_0sr1o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
