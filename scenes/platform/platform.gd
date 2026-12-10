@@ -1,4 +1,7 @@
+class_name Platform
 extends Node3D
+
+signal new_platform(platform_pos: Vector3)
 
 @export var wait_time : float = 4.0
 
@@ -20,4 +23,5 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		timer.start(wait_time * randf_range(0.75, 1.2))
 		print("body entered ", body.name)
 		print(timer.wait_time)
+		new_platform.emit(position)
 		

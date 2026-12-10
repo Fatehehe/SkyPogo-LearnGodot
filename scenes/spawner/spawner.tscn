@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bm7i1pgyk8c8r"]
+
+[ext_resource type="PackedScene" uid="uid://epym3apdyuvp" path="res://scenes/platform/platform.tscn" id="1_eoeca"]
+[ext_resource type="Script" uid="uid://4yj6ncryj6eg" path="res://scenes/spawner/spawner.gd" id="1_wtxcb"]
+
+[node name="Spawner" type="Node" unique_id=1463281273]
+script = ExtResource("1_wtxcb")
+platform_scene = ExtResource("1_eoeca")
+
+[node name="Platform" parent="." unique_id=1144476252 instance=ExtResource("1_eoeca")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
+wait_time = 3.0
+
+[connection signal="new_platform" from="Platform" to="." method="on_spawn_platform"]
