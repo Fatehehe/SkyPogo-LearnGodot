@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://j53rqjbktv7c" path="res://assets/free_-_skybox_cliffside_0.hdr" id="1_sul5r"]
 [ext_resource type="PackedScene" uid="uid://cqqmx2wkxdqmn" path="res://scenes/player/player.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://bm7i1pgyk8c8r" path="res://scenes/spawner/spawner.tscn" id="3_kelw5"]
+[ext_resource type="PackedScene" uid="uid://dtt5akmtds0pj" path="res://scenes/player_cam/player_cam.tscn" id="4_kelw5"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ppc6k"]
 panorama = ExtResource("1_sul5r")
@@ -25,10 +26,10 @@ environment = SubResource("Environment_7h61r")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1245606972]
-transform = Transform3D(0.99999154, 0.0005443537, -0.0040781777, 0, 0.9912089, 0.1323062, 0.0041143475, -0.13230509, 0.9912005, -0.053699605, 6.5387096, 14.622708)
-
 [node name="Player" parent="." unique_id=1479475998 instance=ExtResource("3_0sr1o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
 
 [node name="Spawner" parent="." unique_id=1463281273 instance=ExtResource("3_kelw5")]
+
+[node name="PlayerCam" parent="." unique_id=333804990 instance=ExtResource("4_kelw5")]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 12, 8)
