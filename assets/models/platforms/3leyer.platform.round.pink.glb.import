@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dfaldx8atjefw"
-path="res://.godot/imported/character-female-a.glb-a08123c0b65dbe30a5a1118cbbc5f992.scn"
+uid="uid://cwa5djetn5axv"
+path="res://.godot/imported/3leyer.platform.round.pink.glb-260c7f20edf39195aa05e72ea6b51dc2.scn"
 
 [deps]
 
-source_file="res://assets/player/character-female-a.glb"
-dest_files=["res://.godot/imported/character-female-a.glb-a08123c0b65dbe30a5a1118cbbc5f992.scn"]
+source_file="res://assets/models/platforms/3leyer.platform.round.pink.glb"
+dest_files=["res://.godot/imported/3leyer.platform.round.pink.glb-260c7f20edf39195aa05e72ea6b51dc2.scn"]
 
 [params]
 
@@ -17,6 +17,7 @@ nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0

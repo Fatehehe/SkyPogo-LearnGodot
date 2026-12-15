@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://bm7i1pgyk8c8r"]
 
-[ext_resource type="PackedScene" uid="uid://epym3apdyuvp" path="res://scenes/platform/platform.tscn" id="1_eoeca"]
 [ext_resource type="Script" uid="uid://4yj6ncryj6eg" path="res://scenes/spawner/spawner.gd" id="1_wtxcb"]
+[ext_resource type="PackedScene" uid="uid://h6myd2dc6bi5" path="res://scenes/platform/platform_bouncer.tscn" id="3_4t4hp"]
+[ext_resource type="PackedScene" uid="uid://njcclnusubdr" path="res://scenes/platform/platform_island_1.tscn" id="3_uhn3r"]
+[ext_resource type="PackedScene" uid="uid://ctin4xqawxg4f" path="res://scenes/platform/platform_bouncer_1.tscn" id="4_eixug"]
+[ext_resource type="PackedScene" uid="uid://boxeh0q30yfcm" path="res://scenes/platform/platform_island_2.tscn" id="5_xodbr"]
+[ext_resource type="PackedScene" uid="uid://d1pqtet8rr7mf" path="res://scenes/platform/platform_three_layer.tscn" id="6_kmkwk"]
 
 [node name="Spawner" type="Node" unique_id=1463281273]
 script = ExtResource("1_wtxcb")
-platform_scene = ExtResource("1_eoeca")
+platform_scenes = Array[PackedScene]([ExtResource("3_uhn3r"), ExtResource("3_4t4hp"), ExtResource("4_eixug"), ExtResource("5_xodbr"), ExtResource("6_kmkwk")])
 
-[node name="Platform" parent="." unique_id=1144476252 instance=ExtResource("1_eoeca")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
-wait_time = 3.0
+[node name="Platform" parent="." unique_id=1144476252 instance=ExtResource("3_uhn3r")]
