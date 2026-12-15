@@ -7,6 +7,7 @@ extends Node3D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var timer: Timer = $Timer
+@onready var land_effect: AudioStreamPlayer = $LandEffect
 
 var _is_hit : bool = false
 
@@ -21,8 +22,9 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player and not _is_hit :
 		_is_hit = true
 		timer.start(wait_time * randf_range(0.75, 1.2))
-		print("body entered ", body.name)
-		print(timer.wait_time)
+		#print("body entered ", body.name)
+		#print(timer.wait_time)
 		#new_platform.emit(position)
+		land_effect.play()
 		SignalHub.emit_new_platform(position)
 		

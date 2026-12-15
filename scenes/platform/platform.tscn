@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://epym3apdyuvp"]
 
 [ext_resource type="Script" uid="uid://c46o0416rpk8o" path="res://scenes/platform/platform.gd" id="1_8pv2r"]
+[ext_resource type="AudioStream" uid="uid://b227mra035dpl" path="res://assets/audio/Land1.wav" id="2_j0qm6"]
+[ext_resource type="AudioStream" uid="uid://du7nswhuf4x2a" path="res://assets/audio/Land2.wav" id="3_yevkn"]
+[ext_resource type="AudioStream" uid="uid://dwq3h1cd5mn8h" path="res://assets/audio/Land3.wav" id="4_5mh1j"]
 
 [sub_resource type="Animation" id="Animation_8pv2r"]
 length = 0.001
@@ -40,6 +43,12 @@ _data = {
 &"vanish": SubResource("Animation_7j252")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8pv2r"]
+streams_count = 3
+stream_0/stream = ExtResource("2_j0qm6")
+stream_1/stream = ExtResource("3_yevkn")
+stream_2/stream = ExtResource("4_5mh1j")
+
 [node name="Platform" type="Node3D" unique_id=1144476252]
 script = ExtResource("1_8pv2r")
 
@@ -60,6 +69,9 @@ libraries/ = SubResource("AnimationLibrary_34mie")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25008848, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1892956803]
+
+[node name="LandEffect" type="AudioStreamPlayer" parent="." unique_id=1009735042]
+stream = SubResource("AudioStreamRandomizer_8pv2r")
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

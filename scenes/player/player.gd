@@ -5,16 +5,30 @@ const JUMO_FORCE : float = 32.0
 const GRAVITY: float = 60.0
 const ROTATION_SPEED: float = 4.0
 const MOVE_SPEED: float = 3.5
+const FALL_OFF_MARGIN: float = 20.0
 
 #var _gravity : float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var animation_player: AnimationPlayer = $"character-female-a2/AnimationPlayer"
+@onready var fall_sound: AudioStreamPlayer = $FallSound
 
+var _fall_of_y : float = 0.0
+var _fell_off : bool = false
+
+func _ready() -> void:
+	_fall_of_y = position.y - FALL_OFF_MARGIN
+	
 func _physics_process(delta: float) -> void:
 	handle_gravity(delta)
 	handle_movement(delta)
 	handle_rotation(delta)
 	move_and_slide()
 	handle_animation()
+	handle_fall()
+	
+func handle_fall() -> void:
+	if not _fell_off and position.y < _fall_of_y:
+		_fell_off = true
+		fall_sound.play()
 	
 func handle_rotation(delta: float) -> void:
 	if Input.is_action_pressed("ui_left"):
@@ -37,3 +51,6 @@ func handle_gravity(delta: float)-> void:
 		velocity.y -= GRAVITY * delta
 		if(is_on_floor()):
 			velocity.y = JUMO_FORCE
+
+func _on_fall_sound_finished() -> void:
+	print("Game Over")

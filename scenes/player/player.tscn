@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d4ieegchtd2yn" path="res://scenes/player/player.gd" id="1_8afob"]
 [ext_resource type="ArrayMesh" uid="uid://b2ob1yje2yfiv" path="res://resources/player_meshes/character-female-a_body-mesh.res" id="2_gmlin"]
 [ext_resource type="ArrayMesh" uid="uid://b8ilq8jdv1hye" path="res://resources/player_meshes/character-female-a_head-mesh.res" id="3_gmlin"]
+[ext_resource type="AudioStream" uid="uid://0eg30oaipr7o" path="res://assets/audio/LongFall.wav" id="4_lvxji"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.45117188
@@ -2743,3 +2744,8 @@ skeleton = NodePath("..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="character-female-a2" unique_id=164827168]
 libraries/ = SubResource("AnimationLibrary_p3tqq")
+
+[node name="FallSound" type="AudioStreamPlayer" parent="." unique_id=1336841923]
+stream = ExtResource("4_lvxji")
+
+[connection signal="finished" from="FallSound" to="." method="_on_fall_sound_finished"]
