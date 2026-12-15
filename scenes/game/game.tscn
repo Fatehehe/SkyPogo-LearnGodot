@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bm7i1pgyk8c8r" path="res://scenes/spawner/spawner.tscn" id="3_kelw5"]
 [ext_resource type="PackedScene" uid="uid://dtt5akmtds0pj" path="res://scenes/player_cam/player_cam.tscn" id="4_kelw5"]
 [ext_resource type="AudioStream" uid="uid://bbtpfbsyui4ji" path="res://assets/audio/Arroz Con Pollo.mp3" id="5_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://bbf4407u0jatx" path="res://scenes/game_ui/game_ui.tscn" id="6_5i0tg"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ppc6k"]
 panorama = ExtResource("1_sul5r")
@@ -40,3 +41,5 @@ stream = ExtResource("5_lfrn8")
 volume_db = -9.0
 autoplay = true
 parameters/looping = true
+
+[node name="GameUI" parent="Music" unique_id=706912456 instance=ExtResource("6_5i0tg")]

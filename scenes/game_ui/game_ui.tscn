@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bbf4407u0jatx"]
+
+[ext_resource type="Script" uid="uid://caofvwid4sbpx" path="res://scenes/game_ui/game_ui.gd" id="1_najyh"]
+[ext_resource type="LabelSettings" uid="uid://2xwjqk827041" path="res://resources/score_label.tres" id="1_sq0em"]
+[ext_resource type="FontFile" uid="uid://bn3ucseml0ajp" path="res://assets/font/TitanOne-Regular.ttf" id="2_1i64n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sq0em"]
+font = ExtResource("2_1i64n")
+font_size = 96
+font_color = Color(0.9966864, 0.8028294, 0, 1)
+outline_size = 10
+outline_color = Color(0.4780038, 0.06411106, 0.9999998, 1)
+
+[node name="GameUI" type="Control" unique_id=706912456]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_najyh")
+
+[node name="MC" type="MarginContainer" parent="." unique_id=1964352694]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+
+[node name="ScoreLabel" type="Label" parent="MC" unique_id=1644476011]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "0000"
+label_settings = ExtResource("1_sq0em")
+
+[node name="HighScoreLabel" type="Label" parent="MC" unique_id=716924056]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Best: 0000"
+label_settings = ExtResource("1_sq0em")
+horizontal_alignment = 2
+
+[node name="GameOverRect" type="ColorRect" parent="." unique_id=2117922364]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34117648, 0.05882353, 0.43529412, 0.32941177)
+
+[node name="Label" type="Label" parent="GameOverRect" unique_id=715974984]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -28.0
+offset_right = 148.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over!"
+label_settings = SubResource("LabelSettings_sq0em")
+horizontal_alignment = 1

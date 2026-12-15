@@ -53,4 +53,5 @@ func handle_gravity(delta: float)-> void:
 			velocity.y = JUMO_FORCE
 
 func _on_fall_sound_finished() -> void:
+	SignalHub.emit_game_over()
 	print("Game Over")
