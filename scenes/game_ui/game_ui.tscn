@@ -12,6 +12,7 @@ outline_size = 10
 outline_color = Color(0.4780038, 0.06411106, 0.9999998, 1)
 
 [node name="GameUI" type="Control" unique_id=706912456]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
