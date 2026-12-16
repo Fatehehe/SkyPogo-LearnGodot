@@ -13,6 +13,7 @@ const FALL_OFF_MARGIN: float = 20.0
 
 var _fall_of_y : float = 0.0
 var _fell_off : bool = false
+var _best_height : float = 0.0
 
 func _ready() -> void:
 	_fall_of_y = position.y - FALL_OFF_MARGIN
@@ -23,8 +24,14 @@ func _physics_process(delta: float) -> void:
 	handle_rotation(delta)
 	move_and_slide()
 	handle_animation()
+	update_height()
 	handle_fall()
-	
+
+func update_height() -> void:
+	if position.y > _best_height:
+		_best_height = position.y
+		SignalHub.emit_new_height(int(_best_height))
+
 func handle_fall() -> void:
 	if not _fell_off and position.y < _fall_of_y:
 		_fell_off = true
